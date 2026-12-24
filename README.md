@@ -8,7 +8,7 @@ Transformo rotinas de trabalho em ferramentas que fazem o serviço sozinhas. Eu 
 
 | Projeto | O que faz | Situação |
 |---|---|---|
-| [Painel da Recepção](#painel-da-recepção) | Automatiza a rotina da recepção de um hotel | Vídeo de demonstração em preparação |
+| [Painel da Recepção](painel-da-recepcao/) | Automatiza a rotina da recepção de um hotel | [7 vídeos de demonstração](painel-da-recepcao/) |
 | [Bateria Sem Fio](#bateria-sem-fio) | Mostra a bateria de periféricos sem fio na barra de tarefas do Windows | Código em preparação |
 
 ### Painel da Recepção
@@ -22,7 +22,11 @@ Extensão para Google Chrome que integra os sistemas usados na recepção de um 
 - **Segurança:** confere o número da reserva e pede confirmação quando há dúvida.
 - **Tecnologias:** JavaScript, Chrome Extensions (Manifest V3), automação web e leitura de PDF.
 
-O código não é público, porque a extensão trabalha com sistemas de terceiros. A demonstração usará apenas dados fictícios.
+![Demonstração: da conversa com o cliente à reserva confirmada](painel-da-recepcao/videos/03-cotacao-reserva-confirmacao.gif)
+
+**[Ver os 7 vídeos e os detalhes do projeto](painel-da-recepcao/)**
+
+Todos os dados dos vídeos são fictícios. O código não é público, porque a extensão trabalha com sistemas de terceiros.
 
 ### Bateria Sem Fio
 
