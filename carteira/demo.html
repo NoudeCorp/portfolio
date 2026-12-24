@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carteira (demonstração com dados fictícios)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#f2f2f2);--mute:light-dark(#6b6b6b,#9a9a9a);--line:light-dark(#dcdcdc,#2c2c2c);--panel:light-dark(#f4f4f4,#181818);--red:light-dark(#e4002b,#ff3b5c);--up:light-dark(#0a7a3d,#3ccf7a);--down:light-dark(#c8102e,#ff5a6e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+pre,.scroll{overflow-x:auto}
+main{max-width:1240px;margin:0 auto;padding:0 20px 64px}
+header{border-top:10px solid var(--red);padding:28px 0 8px}
+h1{font-size:clamp(32px,6vw,52px);line-height:1.05;font-weight:800;font-stretch:112%;margin:0 0 6px}
+h2{font-size:26px;line-height:1.1;font-weight:800;font-stretch:112%;margin:0 0 4px}
+section{border-top:3px solid var(--ink);margin-top:44px;padding-top:16px}
+.sub{color:var(--mute);margin:0 0 18px;max-width:70ch}
+.hero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:end;margin-top:20px}
+.big{white-space:nowrap;font-size:clamp(44px,8vw,92px);line-height:.95;font-weight:800;font-stretch:125%;letter-spacing:-.02em}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 24px}
+.kpi b{display:block;font-size:clamp(24px,3.6vw,34px);font-weight:800;font-stretch:112%;line-height:1.1}
+.kpi span{color:var(--mute);font-size:14px}
+.up{color:var(--up)}.down{color:var(--down)}
+.bar{display:flex;height:22px;margin:22px 0 8px;background:var(--panel)}
+.bar i{display:block;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--mute)}
+.legend b{display:inline-block;width:12px;height:12px;margin-right:6px;vertical-align:-1px}
+.c-MUNDO{background:var(--ink)}.c-EUA500{background:var(--red)}.c-BTC{background:#f2a900}.c-RF{background:#8a8a8a}
+.assets{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.asset{border-top:6px solid;padding-top:12px}
+.asset.MUNDO{border-color:var(--ink)}.asset.EUA500{border-color:var(--red)}.asset.BTC{border-color:#f2a900}.asset.RF{border-color:#8a8a8a}
+.asset h3{margin:0;font-size:22px;font-weight:800;font-stretch:112%}
+.asset .nm{color:var(--mute);font-size:14px;margin-bottom:10px}
+.asset dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:0 0 12px}
+.asset dt{color:var(--mute);font-size:14px}.asset dd{margin:0;text-align:end;font-weight:600}
+.trend{background:var(--panel);padding:10px 12px;font-size:15px}
+.trend strong{display:block;font-size:13px;color:var(--mute);font-weight:600}
+form{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) auto;gap:12px;align-items:end;background:var(--panel);padding:16px}
+label[hidden]{display:none}label{display:grid;gap:4px;font-size:14px;color:var(--mute)}
+input,select,button{font:inherit;font-size:16px;min-height:44px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);padding:8px 10px;border-radius:0}
+button{background:var(--ink);color:var(--bg);font-weight:700;cursor:pointer;padding:8px 18px}
+button.ghost{background:transparent;color:var(--ink);border-color:var(--line);min-height:36px;padding:4px 10px;font-size:14px}
+button.ghost.warn{border-color:var(--down);color:var(--down)}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.hint{font-size:14px;color:var(--mute);margin:8px 0 0}
+.msg{font-weight:600;margin:8px 0 0;min-height:1.5em}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:end;white-space:nowrap}
+th{font-size:13px;color:var(--mute);font-weight:600}
+th:first-child,td:first-child{text-align:start}
+.empty{background:var(--panel);padding:18px;font-size:17px}
+.plan{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:28px;align-items:start}
+.prow{display:grid;grid-template-columns:90px minmax(0,1fr) 110px;gap:12px;align-items:center;margin:10px 0}
+.prow .track{height:28px;background:var(--panel)}
+.prow .track i{display:block;height:100%}
+.prow em{font-style:normal;text-align:end;font-weight:700}
+.note{color:var(--mute);font-size:14px;margin-top:10px}
+#lock{min-height:100vh;display:grid;place-items:center;padding:24px;border-top:10px solid var(--red)}
+#lock[hidden],main[hidden]{display:none}
+#lock form{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;width:min(100%,380px);background:none;padding:0}
+#lock h1{font-size:40px}
+.foot{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+footer{margin-top:44px;color:var(--mute);font-size:13px;border-top:1px solid var(--line);padding-top:12px}
+@media(max-width:1100px){.assets{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:900px){.hero,.plan{grid-template-columns:minmax(0,1fr)}}@media(max-width:600px){.assets{grid-template-columns:minmax(0,1fr)}}@media(max-width:900px){form{grid-template-columns:repeat(2,minmax(0,1fr))}form button{grid-column:1/-1}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start;white-space:normal}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mute)}.stack td:empty{display:none}.stack tr{border-bottom:1px solid var(--line)}}
+@media(prefers-reduced-motion:no-preference){.bar i,.prow .track i{transition:width .4s}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div id="lock">
+  <form id="lockform" autocomplete="off">
+    <h1 id="l-title">Carteira bloqueada</h1>
+    <p class="sub" id="l-sub" style="margin:0">Carregando…</p>
+    <label id="l-l1" hidden>Senha<input type="password" id="l-p1" autocomplete="current-password"></label>
+    <label id="l-l2" hidden>Repita a senha<input type="password" id="l-p2" autocomplete="new-password"></label>
+    <button type="submit" id="l-btn" hidden>Entrar</button>
+    <p class="msg" id="l-msg" role="status"></p>
+    <p class="hint" id="l-forgot" hidden>Demonstração: a senha é <b>demo2026</b>.</p>
+  </form>
+</div>
+<div style="background:#e4002b;color:#fff;text-align:center;font-weight:700;padding:8px 16px">Demonstração com dados fictícios</div>
+<main hidden>
+<header>
+  <h1 id="headline">Minha carteira</h1>
+  <p class="sub" id="asof">Carregando suas compras e as cotações…</p>
+  <div class="hero">
+    <div>
+      <div class="kpi"><span>Quanto você tem hoje</span></div>
+      <div class="big" id="total">R$ 0</div>
+    </div>
+    <div class="kpis">
+      <div class="kpi"><b id="invested">R$ 0</b><span>Quanto você colocou</span></div>
+      <div class="kpi"><b id="gain">R$ 0</b><span>Valorizou ou desvalorizou</span></div>
+      <div class="kpi"><b id="gainpct">0%</b><span>Rendimento total</span></div>
+      <div class="kpi"><b id="month">R$ 0</b><span>Aportado este mês</span></div>
+    </div>
+  </div>
+  <div class="bar" id="mixbar" aria-label="Divisão atual da carteira"></div>
+  <div class="legend" id="mixlegend"></div>
+</header>
+
+<section>
+  <h2>Cada ativo hoje</h2>
+  <p class="sub">Quanto você tem de cada um, quanto pagou e para onde o preço vem andando.</p>
+  <div class="assets" id="assets"></div>
+</section>
+
+<section id="registrar">
+  <h2>Registrar uma compra</h2>
+  <p class="sub">Depois de comprar na corretora, anote aqui a data, o ativo, a quantidade e o preço que você pagou por unidade.</p>
+  <form id="buy" autocomplete="off">
+    <label>Data<input type="date" id="f-data" required></label>
+    <label>Ativo<select id="f-ativo"><option value="MUNDO">ETF Mundo</option><option value="EUA500">ETF EUA</option><option value="BTC">Bitcoin</option><option value="RF">Reserva (CDB)</option></select></label>
+    <label id="f-lq"><span id="f-lqt">Quantidade</span><input type="text" inputmode="decimal" id="f-qtd" placeholder="1" required></label>
+    <label id="f-lp">Preço pago por unidade (R$)<input type="text" inputmode="decimal" id="f-preco" placeholder="100,00" required></label>
+    <button type="submit" id="f-save">Salvar compra</button>
+  </form>
+  <p class="hint" id="f-preview">No bitcoin, a quantidade vem em fração, como 0,00035 BTC, e o preço é o de 1 bitcoin inteiro.</p>
+  <p class="msg" id="f-msg" role="status"></p>
+  <div id="buys"></div>
+</section>
+
+<section>
+  <h2>Mês a mês</h2>
+  <p class="sub">Quanto entrou em cada mês e quanto a carteira valia no fim dele.</p>
+  <div id="monthly"></div>
+</section>
+
+<section>
+  <h2>Dia a dia</h2>
+  <p class="sub">Cotação de fechamento de cada dia registrado e o valor da sua carteira nesse dia. Os últimos 30 dias.</p>
+  <div class="scroll" id="daily"></div>
+</section>
+
+<section>
+  <h2>Plano de aporte mensal</h2>
+  <p class="sub">Exemplo de regra: R$ 200 fixos em bitcoin. Do restante, 40% vai para a reserva em CDB e 60% para os ETFs, metade em cada um.</p>
+  <div class="plan">
+    <label>Quanto vai aportar no mês (R$)<input type="text" inputmode="decimal" id="p-total" value="1000"></label>
+    <div>
+      <div id="plan"></div>
+      <p class="note" id="plan-note"></p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="foot"><button type="button" class="ghost" id="b-lock">Bloquear agora</button><button type="button" class="ghost" id="b-change">Trocar a senha</button></div>
+  <p>Demonstração: ativos, preços, compras e valores são inventados, e o que você registrar some ao recarregar a página. É um painel de acompanhamento, não uma recomendação de compra ou venda.</p>
+</footer>
+</main>
+
+<script>
+// Banco de dados simulado: substitui o armazenamento real e o robô diário por dados inventados.
+{
+const iso = d => d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const ago = n => { const d = new Date(); d.setHours(12,0,0,0); d.setDate(d.getDate()-n); return d; };
+let seed = 11; const rnd = () => (seed = (seed*16807)%2147483647)/2147483647;
+const base = {MUNDO:88, EUA500:203, BTC:300000}, drift = {MUNDO:.0007, EUA500:.0009, BTC:.0006}, vol = {MUNDO:.013, EUA500:.015, BTC:.036};
+const store = {}, subs = [];
+for (let n = 190; n >= 1; n--) {
+  const d = ago(n); if (d.getDay()%6 === 0) continue;
+  const row = {data: iso(d)};
+  for (const a in base) { base[a] *= 1 + drift[a] + (rnd()-.5)*vol[a]; row[a] = Math.round(base[a]*100)/100; }
+  store["precos/"+row.data] = row;
+}
+const P = Object.values(store), last = P.at(-1), prev = P.at(-2), old = P.at(-22);
+const on = n => { const k = iso(ago(n)); return P.filter(r => r.data <= k).at(-1) || P[0]; };
+let i = 0;
+for (const n of [175,145,115,85,55,25]) {
+  const p = on(n);
+  for (const [ativo,qtd,preco] of [["MUNDO",3,p.MUNDO],["EUA500",1,p.EUA500],["BTC",Math.round(200/p.BTC*1e8)/1e8,p.BTC],["RF",320,1]]) {
+    const id = "demo"+(i++); store["compras/"+id] = {id, data:p.data, ativo, qtd, preco, criado:p.data};
+  }
+}
+const ativos = {RF:{taxa_anual:12}};
+for (const a in base) { const v = (last[a]/old[a]-1)*100; ativos[a] = {preco:last[a], var_dia:(last[a]/prev[a]-1)*100, var_30d:v, tendencia: v > 2 ? "alta" : v < -2 ? "queda" : "lateral"}; }
+store["mercado/atual"] = {data_cotacao:last.data, atualizado:last.data+"T18:43:00", ativos};
+store["config/acesso"] = {salt:"ZGVtby1wb3J0Zm9saW8tMQ==", iter:210000, hash:"MhgDmu8q13eqos+QfrA5r7+5nS5KmsWftItIgoIk0TM="};
+const snap = k => ({id:k.split("/")[1], exists:k in store, data:() => store[k]});
+const tell = () => subs.forEach(f => f());
+const db = {
+  doc: k => ({ set: async v => { store[k] = v; tell(); }, delete: async () => { delete store[k]; tell(); }, onSnapshot: f => { const g = () => f(snap(k)); subs.push(g); g(); } }),
+  collection: c => ({ onSnapshot: f => { const g = () => f({docs:Object.keys(store).filter(k => k.startsWith(c+"/")).map(snap)}); subs.push(g); g(); } })
+};
+window.claude = { use: async () => db };
+try { if (!sessionStorage.getItem("demo-visto")) { sessionStorage.setItem("demo-visto","1"); sessionStorage.setItem("demo-carteira-ok","1"); } } catch(e) {}
+}
+</script>
+<script>
+{
+const ASSETS = ["MUNDO","EUA500","BTC","RF"];
+const NAMES = {MUNDO:"ETF de ações do mundo todo",EUA500:"ETF das 500 maiores dos EUA",BTC:"Bitcoin, em reais",RF:"Renda fixa com resgate a qualquer dia, rende perto do CDI"};
+const LABEL = {MUNDO:"ETF Mundo",EUA500:"ETF EUA",BTC:"Bitcoin",RF:"Reserva (CDB)"};
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const brl = v => (v < 0 ? "-" : "") + "R$ " + Math.abs(v).toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2});
+const signed = v => (v > 0 ? "+" : "") + brl(v);
+const pct = v => isFinite(v) ? (v > 0 ? "+" : "") + v.toLocaleString("pt-BR",{minimumFractionDigits:1,maximumFractionDigits:1}) + "%" : "—";
+const qtdFmt = (a,q) => a === "RF" ? brl(q) : a === "BTC" ? q.toLocaleString("pt-BR",{maximumFractionDigits:8}) + " BTC" : q.toLocaleString("pt-BR",{maximumFractionDigits:4}) + (q === 1 ? " cota" : " cotas");
+const cls = v => v > 0 ? "up" : v < 0 ? "down" : "";
+const num = s => { s = String(s).trim().replace(/\s/g,""); if (s.includes(",")) s = s.replace(/\./g,"").replace(",","."); return parseFloat(s); };
+const today = () => { const d = new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); };
+const fmtDate = s => { const [y,m,d] = String(s).split("-"); return d && m && y ? `${d}/${m}/${y}` : String(s); };
+const MESES = ["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"];
+const fmtMonth = s => { const [y,m] = s.split("-"); return MESES[+m-1] + "/" + y; };
+
+let buys = [], prices = [], market = null, db = null, loaded = {buys:false,prices:false,market:false};
+$("f-data").value = today();
+
+function priceOn(asset, day){ // last close on or before day
+  let p = null;
+  for (const r of prices) { if (r.id <= day && typeof r[asset] === "number") p = r[asset]; }
+  return p;
+}
+function latest(asset){
+  const m = market?.ativos?.[asset]?.preco;
+  if (typeof m === "number") return m;
+  for (let i = prices.length-1; i >= 0; i--) if (typeof prices[i][asset] === "number") return prices[i][asset];
+  return null;
+}
+function rfRate(){ const t = market?.ativos?.RF?.taxa_anual; return (typeof t === "number" ? t : 12)/100; }
+function rfValue(day){
+  const end = new Date((day || today()) + "T12:00:00");
+  let v = 0;
+  for (const b of buys) if (b.ativo === "RF" && (!day || b.data <= day)) {
+    const d = Math.max(0, (end - new Date(b.data + "T12:00:00"))/864e5);
+    v += b.qtd*b.preco*Math.pow(1+rfRate(), d/365);
+  }
+  return v;
+}
+function holdings(day){
+  const h = {}; for (const a of ASSETS) h[a] = {q:0,cost:0};
+  for (const b of buys) if (!day || b.data <= day) { h[b.ativo].q += b.qtd; h[b.ativo].cost += b.qtd*b.preco; }
+  return h;
+}
+function valueAt(h, getP, day){
+  let v = 0, known = true;
+  for (const a of ASSETS) if (h[a].q) { if (a === "RF") { v += rfValue(day); continue; } const p = getP(a); if (p == null) { v += h[a].cost; known = false; } else v += h[a].q*p; }
+  return {v, known};
+}
+function sma(asset, n){
+  const s = prices.filter(r => typeof r[asset] === "number").map(r => r[asset]);
+  if (s.length < n) return null;
+  const cut = s.slice(-n); return cut.reduce((a,b)=>a+b,0)/n;
+}
+
+function renderTop(){
+  const h = holdings();
+  const invested = ASSETS.reduce((s,a)=>s+h[a].cost,0);
+  const {v} = valueAt(h, latest, today());
+  const gain = v - invested;
+  $("total").textContent = brl(v);
+  $("invested").textContent = brl(invested);
+  $("gain").textContent = signed(gain); $("gain").className = cls(gain);
+  $("gainpct").textContent = invested ? pct(gain/invested*100) : "—"; $("gainpct").className = cls(gain);
+  const ym = today().slice(0,7);
+  $("month").textContent = brl(buys.filter(b=>b.data.slice(0,7)===ym).reduce((s,b)=>s+b.qtd*b.preco,0));
+  if (!buys.length) $("headline").textContent = "Sua carteira começa na primeira compra";
+  else $("headline").textContent = gain >= 0 ? `Sua carteira está ${pct(invested?gain/invested*100:0)} acima do que você colocou` : `Sua carteira está ${pct(gain/invested*100).replace("-","")} abaixo do que você colocou`;
+  const dc = market?.data_cotacao || prices.at(-1)?.id;
+  $("asof").textContent = dc ? `Cotações de fechamento de ${fmtDate(dc)}${market?.atualizado ? ", atualizadas em " + new Date(market.atualizado).toLocaleString("pt-BR",{dateStyle:"short",timeStyle:"short"}) : ""}.` : "Ainda sem cotações registradas.";
+  const parts = ASSETS.map(a => { const p = latest(a); return {a, v: !h[a].q ? 0 : a === "RF" ? rfValue(today()) : (p==null?h[a].cost:h[a].q*p)}; });
+  const tot = parts.reduce((s,x)=>s+x.v,0);
+  $("mixbar").innerHTML = tot ? parts.map(x=>`<i class="c-${x.a}" style="width:${(x.v/tot*100).toFixed(2)}%"></i>`).join("") : "";
+  $("mixlegend").innerHTML = ASSETS.map((a,i)=>`<span><b class="c-${a}"></b>${LABEL[a]} ${tot? pct(parts[i].v/tot*100).replace("+",""):"0%"}</span>`).join("") + `<span>Meta do plano: veja o plano de aporte no fim da página</span>`;
+}
+
+function trendText(a){
+  if (a === "RF") return `<div class="trend"><strong>Sem oscilação de preço</strong>Rende um pouco todo dia útil. O valor aqui é uma estimativa a ${(rfRate()*100).toLocaleString("pt-BR",{maximumFractionDigits:2})+"%"} ao ano, antes do imposto de renda.${market?.ativos?.RF?.nota ? " " + esc(market.ativos.RF.nota) : ""}</div>`;
+  const p = latest(a), m20 = sma(a,20), m50 = sma(a,50);
+  const info = market?.ativos?.[a] || {};
+  let auto = "";
+  if (p != null && m20 != null) {
+    const pos = p > m20 ? "acima" : "abaixo";
+    auto = `Preço ${pos} da média dos últimos 20 dias (${brl(m20)})` + (m50 != null ? `, e a média de 20 dias está ${m20 > m50 ? "acima" : "abaixo"} da de 50 (${brl(m50)}).` : ".");
+  }
+  const t = {alta:"Tendência de alta",queda:"Tendência de queda",lateral:"Andando de lado"}[info.tendencia] || "Tendência";
+  const nota = info.nota ? esc(info.nota) : "";
+  return `<div class="trend"><strong>${esc(t)}</strong>${nota}${auto ? (nota?" ":"") + esc(auto) : ""}${!nota && !auto ? "Aparece aqui depois da primeira atualização diária." : ""}</div>`;
+}
+
+function renderAssets(){
+  const h = holdings();
+  $("assets").innerHTML = ASSETS.map(a => {
+    const p = latest(a), info = market?.ativos?.[a] || {};
+    const val = a === "RF" ? rfValue(today()) : p == null ? h[a].cost : h[a].q*p, g = val - h[a].cost;
+    const rows = a === "RF" ? [
+      ["Rendimento", "cerca de " + (rfRate()*100).toLocaleString("pt-BR",{maximumFractionDigits:2})+"%" + " ao ano"],
+      ["Você colocou", brl(h[a].cost)],
+      ["Vale hoje (estimado)", brl(val)],
+      ["Ganho", h[a].cost ? `<span class="${cls(g)}">${signed(g)} (${pct(g/h[a].cost*100)})</span>` : "—"],
+    ] : [
+      ["Cotação", p == null ? "—" : brl(p) + (a==="BTC"?" por BTC":"")],
+      ["Variação no dia", `<span class="${cls(info.var_dia)}">${typeof info.var_dia==="number"?pct(info.var_dia):"—"}</span>`],
+      ["Nos últimos 30 dias", `<span class="${cls(info.var_30d)}">${typeof info.var_30d==="number"?pct(info.var_30d):"—"}</span>`],
+      ["Você tem", h[a].q ? esc(qtdFmt(a,h[a].q)) : "nada ainda"],
+      ["Você colocou", brl(h[a].cost)],
+      ["Vale hoje", brl(val)],
+      ["Ganho ou perda", h[a].cost ? `<span class="${cls(g)}">${signed(g)} (${pct(g/h[a].cost*100)})</span>` : "—"],
+    ];
+    return `<article class="asset ${a}"><h3>${LABEL[a]}</h3><div class="nm">${NAMES[a]}</div><dl>${rows.map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join("")}</dl>${trendText(a)}</article>`;
+  }).join("");
+}
+
+function renderBuys(){
+  if (!buys.length) { $("buys").innerHTML = `<p class="empty">Nenhuma compra registrada ainda. Quando fizer a primeira compra, preencha o formulário acima com a data, o ativo, a quantidade e o preço por unidade, e toque em Salvar compra.</p>`; return; }
+  const list = [...buys].sort((x,y)=> y.data.localeCompare(x.data) || String(y.criado).localeCompare(String(x.criado)));
+  $("buys").innerHTML = `<h3 style="margin:22px 0 6px">Suas compras</h3><table class="stack"><thead><tr><th>Data</th><th>Ativo</th><th>Quantidade</th><th>Preço</th><th>Total</th><th></th></tr></thead><tbody>${list.map(b=>`<tr><td>${esc(fmtDate(b.data))}</td><td>${LABEL[b.ativo]}</td><td>${esc(qtdFmt(b.ativo,b.qtd))}</td><td>${b.ativo==="RF"?"—":brl(b.preco)}</td><td>${brl(b.qtd*b.preco)}</td><td><button class="ghost" data-del="${esc(b.id)}">Excluir</button></td></tr>`).join("")}</tbody></table>`;
+}
+
+function renderMonthly(){
+  if (!buys.length) { $("monthly").innerHTML = `<p class="empty">O resumo mensal aparece depois da primeira compra.</p>`; return; }
+  const first = buys.map(b=>b.data).sort()[0].slice(0,7), end = today().slice(0,7);
+  const months = []; let [y,m] = first.split("-").map(Number);
+  while (`${y}-${String(m).padStart(2,"0")}` <= end) { months.push(`${y}-${String(m).padStart(2,"0")}`); m++; if (m>12){m=1;y++;} }
+  const rows = months.reverse().map(ym => {
+    const [yy,mm] = ym.split("-").map(Number);
+    const last = new Date(yy, mm, 0).getDate();
+    const day = ym === end ? today() : `${ym}-${String(last).padStart(2,"0")}`;
+    const h = holdings(day);
+    const inv = ASSETS.reduce((s,a)=>s+h[a].cost,0);
+    const put = buys.filter(b=>b.data.slice(0,7)===ym).reduce((s,b)=>s+b.qtd*b.preco,0);
+    const {v, known} = valueAt(h, a => ym === end ? latest(a) : priceOn(a, day), day);
+    const g = v - inv;
+    return `<tr><td>${fmtMonth(ym)}${ym===end?" (até hoje)":""}</td><td>${brl(put)}</td><td>${brl(inv)}</td><td>${brl(v)}${known?"":" *"}</td><td class="${cls(g)}">${signed(g)}</td><td class="${cls(g)}">${inv?pct(g/inv*100):"—"}</td></tr>`;
+  });
+  $("monthly").innerHTML = `<table class="stack"><thead><tr><th>Mês</th><th>Aportado no mês</th><th>Total aportado</th><th>Valor no fim do mês</th><th>Ganho</th><th>%</th></tr></thead><tbody>${rows.join("")}</tbody></table><p class="note">* Sem cotação registrada nesse mês, então o valor usa o preço que você pagou.</p>`;
+}
+
+function renderDaily(){
+  if (!prices.length) { $("daily").innerHTML = `<p class="empty">As cotações diárias começam a aparecer com a primeira atualização.</p>`; return; }
+  const days = prices.slice(-30).reverse();
+  const rows = days.map((r,i) => {
+    const prev = prices[prices.length-1-i-1];
+    const cell = a => { const p = r[a]; if (typeof p !== "number") return "—"; const pp = prev?.[a]; const ch = typeof pp==="number" ? (p/pp-1)*100 : NaN; return `${brl(p)} <span class="${cls(ch)}">${isFinite(ch)?pct(ch):""}</span>`; };
+    const h = holdings(r.id), inv = ASSETS.reduce((s,a)=>s+h[a].cost,0);
+    const {v} = valueAt(h, a => priceOn(a, r.id), r.id);
+    const g = v - inv;
+    return `<tr><td>${esc(fmtDate(r.id))}</td><td>${cell("MUNDO")}</td><td>${cell("EUA500")}</td><td>${cell("BTC")}</td><td>${inv?brl(v):"—"}</td><td class="${cls(g)}">${inv?signed(g):"—"}</td></tr>`;
+  });
+  $("daily").innerHTML = `<table><thead><tr><th>Dia</th><th>ETF Mundo</th><th>ETF EUA</th><th>Bitcoin</th><th>Sua carteira</th><th>Ganho</th></tr></thead><tbody>${rows.join("")}</tbody></table>`;
+}
+
+function renderPlan(){
+  let total = num($("p-total").value); if (!isFinite(total) || total < 0) total = 0;
+  try { localStorage.setItem("demo-carteira-aporte", String(total)); } catch(e) {}
+  const btc = Math.min(200, total), rest = Math.max(0, total - 200);
+  const split = {BTC:btc, RF:rest*0.4, MUNDO:rest*0.3, EUA500:rest*0.3};
+  const max = Math.max(1, ...Object.values(split));
+  $("plan").innerHTML = ["BTC","RF","MUNDO","EUA500"].map(a=>`<div class="prow"><span>${a==="RF"?"CDB":LABEL[a]}</span><div class="track"><i class="c-${a}" style="width:${(split[a]/max*100).toFixed(1)}%"></i></div><em>${brl(split[a])}</em></div>`).join("");
+  const buy = []; let left = 0;
+  for (const a of ["MUNDO","EUA500"]) {
+    const p = latest(a); if (p == null || !split[a]) continue;
+    const n = Math.floor(split[a]/p); left += split[a] - n*p;
+    buy.push(n >= 1 ? `${n} ${n===1?"cota":"cotas"} de ${LABEL[a]} (${brl(n*p)})` : `nenhuma cota de ${LABEL[a]} este mês, porque ela custa ${brl(p)}`);
+  }
+  const rf = split.RF + left;
+  $("plan-note").textContent = buy.length ? `Na prática, com os preços de hoje: ${buy.join(" e ")}, ${brl(btc)} em bitcoin e ${brl(rf)} no CDB, já com a sobra das cotas.` : "";
+}
+$("p-total").addEventListener("input", renderPlan);
+try { const s = localStorage.getItem("demo-carteira-aporte"); if (s) $("p-total").value = s.replace(".",","); } catch(e) {}
+
+function previewBuy(){
+  const q = num($("f-qtd").value), p = $("f-ativo").value === "RF" ? 1 : num($("f-preco").value);
+  if (isFinite(q) && isFinite(p) && q > 0 && p > 0) $("f-preview").textContent = `Total desta compra: ${brl(q*p)}.`;
+  else $("f-preview").textContent = "No bitcoin, a quantidade vem em fração, como 0,00035 BTC, e o preço é o de 1 bitcoin inteiro.";
+}
+$("f-qtd").addEventListener("input", previewBuy);
+$("f-preco").addEventListener("input", previewBuy);
+$("f-ativo").addEventListener("change", () => {
+  const rf = $("f-ativo").value === "RF";
+  $("f-lp").hidden = rf; $("f-preco").required = !rf; $("f-lqt").textContent = rf ? "Valor aplicado (R$)" : "Quantidade";
+  if (rf) { $("f-qtd").placeholder = "100"; return; } const p = latest($("f-ativo").value); $("f-preco").placeholder = p ? p.toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2}) : ""; $("f-qtd").placeholder = $("f-ativo").value === "BTC" ? "0,00035" : "1"; });
+
+$("buy").addEventListener("submit", async e => {
+  e.preventDefault();
+  const msg = $("f-msg");
+  if (!db) { msg.textContent = "Não consegui salvar: recarregue a página."; return; }
+  const data = $("f-data").value, ativo = $("f-ativo").value, qtd = num($("f-qtd").value), preco = ativo === "RF" ? 1 : num($("f-preco").value);
+  if (!data || !(qtd > 0) || !(preco > 0)) { msg.textContent = "Confira a data, a quantidade e o preço."; return; }
+  const id = Date.now().toString(36) + Math.random().toString(36).slice(2,7);
+  $("f-save").disabled = true; msg.textContent = "Salvando…";
+  try {
+    await db.doc("compras/" + id).set({id, data, ativo, qtd, preco, criado: new Date().toISOString()});
+    msg.textContent = `Compra de ${LABEL[ativo]} salva: ${brl(qtd*preco)}.`;
+    $("f-qtd").value = ""; $("f-preco").value = ""; previewBuy();
+  } catch(err) { msg.textContent = "Não consegui salvar a compra. Tente de novo."; }
+  $("f-save").disabled = false;
+});
+
+$("buys").addEventListener("click", async e => {
+  const b = e.target.closest("button[data-del]"); if (!b) return;
+  if (!b.classList.contains("warn")) { b.classList.add("warn"); b.textContent = "Confirmar exclusão"; setTimeout(()=>{ if (b.isConnected){ b.classList.remove("warn"); b.textContent = "Excluir"; } }, 5000); return; }
+  b.disabled = true;
+  try { await db.doc("compras/" + b.dataset.del).delete(); } catch(err) { $("f-msg").textContent = "Não consegui excluir. Tente de novo."; b.disabled = false; }
+});
+
+
+// ---- senha de acesso ----
+const L = {mode:"wait", rec:null};
+const b64 = u => btoa(String.fromCharCode(...new Uint8Array(u)));
+const unb64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+async function derive(pw, salt, iter){
+  const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(pw), "PBKDF2", false, ["deriveBits"]);
+  return b64(await crypto.subtle.deriveBits({name:"PBKDF2", hash:"SHA-256", salt, iterations:iter}, key, 256));
+}
+function unlocked(){ try { return sessionStorage.getItem("demo-carteira-ok") === "1"; } catch(e) { return false; } }
+function setUnlocked(v){ try { v ? sessionStorage.setItem("demo-carteira-ok","1") : sessionStorage.removeItem("demo-carteira-ok"); } catch(e) {} }
+function showLock(mode){
+  L.mode = mode;
+  const main = document.querySelector("main"), lock = $("lock");
+  if (mode === "open") { lock.hidden = true; main.hidden = false; return; }
+  lock.hidden = false; main.hidden = true;
+  const setup = mode === "create" || mode === "change";
+  $("l-title").textContent = mode === "create" ? "Crie a senha da carteira" : mode === "change" ? "Escolha a nova senha" : mode === "wait" ? "Carteira bloqueada" : "Carteira bloqueada";
+  $("l-sub").textContent = mode === "wait" ? "Carregando…" : mode === "nodb" ? "Recarregue a página." : setup ? "Use pelo menos 6 caracteres. Ela vale em todos os seus aparelhos." : "Digite sua senha para ver a carteira.";
+  $("l-l1").hidden = $("l-btn").hidden = !(setup || mode === "enter");
+  $("l-l2").hidden = !setup;
+  $("l-forgot").hidden = mode !== "enter";
+  $("l-btn").textContent = setup ? "Salvar senha" : "Entrar";
+  $("l-msg").textContent = ""; $("l-p1").value = ""; $("l-p2").value = "";
+  if (!$("l-l1").hidden) $("l-p1").focus();
+}
+$("lockform").addEventListener("submit", async e => {
+  e.preventDefault();
+  const p1 = $("l-p1").value, msg = $("l-msg");
+  if (L.mode === "enter") {
+    if (!L.rec) return;
+    msg.textContent = "Conferindo…";
+    try {
+      const h = await derive(p1, unb64(L.rec.salt), L.rec.iter);
+      if (h === L.rec.hash) { setUnlocked(true); showLock("open"); } else { msg.textContent = "Senha errada. Tente de novo."; $("l-p1").select(); }
+    } catch(err) { msg.textContent = "Não consegui conferir a senha neste navegador."; }
+  } else if (L.mode === "create" || L.mode === "change") {
+    if (p1.length < 6) { msg.textContent = "Use pelo menos 6 caracteres."; return; }
+    if (p1 !== $("l-p2").value) { msg.textContent = "As duas senhas não são iguais."; return; }
+    msg.textContent = "Salvando…";
+    try {
+      const salt = crypto.getRandomValues(new Uint8Array(16)), iter = 210000;
+      const rec = {salt: b64(salt), iter, hash: await derive(p1, salt, iter), criado: new Date().toISOString()};
+      await db.doc("config/acesso").set(rec);
+      L.rec = rec; setUnlocked(true); showLock("open");
+    } catch(err) { msg.textContent = "Não consegui salvar a senha. Tente de novo."; }
+  }
+});
+$("b-lock").addEventListener("click", () => { setUnlocked(false); showLock(L.rec ? "enter" : "create"); });
+$("b-change").addEventListener("click", () => showLock("change"));
+showLock("wait");
+
+function renderAll(){ renderTop(); renderAssets(); renderBuys(); renderMonthly(); renderDaily(); renderPlan(); }
+renderAll();
+
+const timer = setTimeout(() => { if (L.mode === "wait") $("l-sub").textContent = "Não consegui carregar agora. Recarregue a página."; if (!loaded.buys) $("asof").textContent = "Não consegui carregar seus dados agora. Recarregue a página."; }, 10000);
+
+(window.claude?.use ? claude.use("db") : Promise.resolve(null)).then(d => {
+  db = d;
+  if (!db) { clearTimeout(timer); showLock("nodb"); return; }
+  db.doc("config/acesso").onSnapshot(s => {
+    if (s.metadata?.fromCache && !s.exists) return;
+    const x = s.exists ? s.data() : null;
+    L.rec = x && x.hash && x.salt ? {hash:String(x.hash), salt:String(x.salt), iter:+x.iter||210000} : null;
+    if (L.mode === "change") return;
+    if (!L.rec) showLock("create");
+    else if (unlocked()) showLock("open");
+    else if (L.mode !== "enter") showLock("enter");
+  }, () => { $("l-sub").textContent = "Não consegui verificar a senha agora. Recarregue a página."; });
+  db.collection("compras").onSnapshot(snap => {
+    clearTimeout(timer); loaded.buys = true;
+    buys = snap.docs.map(s => { const x = s.data(); return {id: x.id || s.id, data: String(x.data||""), ativo: ASSETS.includes(x.ativo) ? x.ativo : "MUNDO", qtd: +x.qtd || 0, preco: +x.preco || 0, criado: x.criado}; }).filter(b => b.data && b.qtd > 0);
+    renderAll();
+  }, () => { clearTimeout(timer); $("asof").textContent = "Não consegui ler suas compras agora."; });
+  db.collection("precos").onSnapshot(snap => {
+    prices = snap.docs.map(s => { const x = s.data(); return {...x, id: String(x.data || s.id)}; }).filter(r => /^\d{4}-\d{2}-\d{2}$/.test(r.id)).sort((a,b)=>a.id.localeCompare(b.id));
+    renderAll();
+  }, () => {});
+  db.doc("mercado/atual").onSnapshot(s => { market = s.exists ? s.data() : null; renderAll(); }, () => {});
+});
+}
+</script>
+</body>
+</html>

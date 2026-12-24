@@ -9,6 +9,7 @@ Transformo rotinas de trabalho em ferramentas que fazem o serviço sozinhas. Eu 
 | Projeto | O que faz | Situação |
 |---|---|---|
 | [Painel da Recepção](painel-da-recepcao/) | Automatiza a rotina da recepção de um hotel | [7 vídeos de demonstração](painel-da-recepcao/) |
+| [Carteira de investimentos](carteira/) | Painel que busca cotações e se atualiza sozinho todo dia útil | [Demonstração com dados fictícios](carteira/) |
 | [Bateria Sem Fio](https://github.com/NoudeCorp/bateria-sem-fio) | Mostra a bateria de periféricos sem fio na barra de tarefas do Windows | [Código no GitHub](https://github.com/NoudeCorp/bateria-sem-fio) |
 
 ### Painel da Recepção
@@ -27,6 +28,16 @@ Extensão para Google Chrome que integra os sistemas usados na recepção de um 
 **[Ver os 7 vídeos e os detalhes do projeto](painel-da-recepcao/)**
 
 Todos os dados dos vídeos são fictícios. O código não é público, porque a extensão trabalha com sistemas de terceiros.
+
+### Carteira de investimentos
+
+Painel pessoal que mostra quanto foi investido, quanto vale hoje e o resultado por dia e por mês.
+
+- **Automação diária:** uma rotina com IA busca as cotações, confere em duas fontes, atualiza o painel e envia um resumo.
+- **Balanços:** resultado por ativo, mês a mês e dia a dia, além de uma análise semanal.
+- **Tecnologias:** HTML, CSS, JavaScript, banco de dados em tempo real e rotinas agendadas.
+
+**[Ver como funciona e testar a demonstração](carteira/)**, com dados fictícios.
 
 ### Bateria Sem Fio
 
