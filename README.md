@@ -9,6 +9,7 @@ Transformo rotinas de trabalho em ferramentas que fazem o serviço sozinhas. Eu 
 | Projeto | O que faz | Situação |
 |---|---|---|
 | [Painel da Recepção](painel-da-recepcao/) | Automatiza a rotina da recepção de um hotel | [8 vídeos de demonstração](painel-da-recepcao/) |
+| [Preencher NF](preencher-nf/) | Lê relatórios em PDF e preenche a planilha de notas fiscais no Excel | [Código e exemplos fictícios](preencher-nf/) |
 | [Carteira de investimentos](carteira/) | Painel que busca cotações e se atualiza sozinho todo dia útil | [Demonstração com dados fictícios](carteira/) |
 | [Bateria Sem Fio](https://github.com/NoudeCorp/bateria-sem-fio) | Mostra a bateria de periféricos sem fio na barra de tarefas do Windows | [Código no GitHub](https://github.com/NoudeCorp/bateria-sem-fio) |
 
@@ -28,6 +29,18 @@ Extensão para Google Chrome que integra os sistemas usados na recepção de um 
 **[Ver os 8 vídeos e os detalhes do projeto](painel-da-recepcao/)**
 
 Todos os dados dos vídeos são fictícios. O código não é público, porque a extensão trabalha com sistemas de terceiros.
+
+### Preencher NF
+
+Programa em Python que lê relatórios em PDF e preenche a planilha de controle de notas fiscais.
+
+- **Teste em lote:** 200 PDFs fictícios e 2.200 células conferidas, sem nenhuma errada.
+- **Conferência:** compara os totais, mostra tudo antes de gravar e faz cópia de segurança.
+- **Tecnologias:** Python, leitura de PDF e Excel.
+
+![Planilha preenchida pelo programa](preencher-nf/imagens/depois.png)
+
+**[Ver o código, o antes e depois e os testes](preencher-nf/)**
 
 ### Carteira de investimentos
 
