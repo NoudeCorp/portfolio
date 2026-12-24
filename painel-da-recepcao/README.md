@@ -45,6 +45,11 @@ Imprime as reservas marcadas, cada uma pelo portal certo (channel manager, extra
 
 ![Impressão em lote](videos/01-impressao-em-lote.gif)
 
+### 8. Resumo do turno
+Cada tarefa concluída entra sozinha na aba Turno, com a hora: reservas gravadas, cotações, confirmações, quartos liberados e sinais recebidos. No fim do turno, o painel monta o texto por assunto, acrescenta os **sinais ainda pendentes** com valor e prazo, e é só copiar e mandar para quem está chegando. Os registros ficam guardados por 7 dias.
+
+![Resumo do turno](videos/08-resumo-do-turno.gif)
+
 Os vídeos completos (MP4) estão na pasta [`videos/`](videos/).
 
 ---
@@ -56,7 +61,7 @@ Os vídeos completos (MP4) estão na pasta [`videos/`](videos/).
 - **Pedidos de agências e empresas**: e-mails em formatos variados e PDFs de portais B2B, tabela de tarifas de acordo editável, distribuição dos quartos, estadias longas (mais de 30 noites), e-mail de confirmação.
 - **Governança**: mensagem das entradas do dia com camas (juntar/separar) e berço; padronização das observações das reservas de hoje; liberação de quartos limpos a partir do grupo da equipe; relatório geral dos apartamentos de proprietários a partir das conversas.
 - **Impressão em lote** em três portais diferentes.
-- **Apoio ao turno**: resumo do que foi feito, central de avisos do sistema e diagnóstico de erros.
+- **Apoio ao turno**: resumo do que foi feito com os sinais pendentes, pronto para o próximo turno, central de avisos do sistema e diagnóstico de erros.
 - **Acesso protegido**: usuários com senha (PBKDF2, sal por usuário, bloqueio por tentativas, validade de acesso).
 
 ## Princípios de segurança
