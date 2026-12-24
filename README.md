@@ -9,7 +9,7 @@ Transformo rotinas de trabalho em ferramentas que fazem o serviço sozinhas. Eu 
 | Projeto | O que faz | Situação |
 |---|---|---|
 | [Painel da Recepção](painel-da-recepcao/) | Automatiza a rotina da recepção de um hotel | [7 vídeos de demonstração](painel-da-recepcao/) |
-| [Bateria Sem Fio](#bateria-sem-fio) | Mostra a bateria de periféricos sem fio na barra de tarefas do Windows | Código em preparação |
+| [Bateria Sem Fio](https://github.com/NoudeCorp/bateria-sem-fio) | Mostra a bateria de periféricos sem fio na barra de tarefas do Windows | [Código no GitHub](https://github.com/NoudeCorp/bateria-sem-fio) |
 
 ### Painel da Recepção
 
@@ -36,6 +36,8 @@ Aplicativo leve para Windows que mostra a bateria de mouses, teclados, fones e c
 - **Diagnóstico guiado:** ajuda a descobrir como ler aparelhos que o app ainda não conhece.
 - **Estimativa:** calcula a bateria de aparelhos cujo receptor não informa a carga.
 - **Tecnologias:** Go e API do Windows, em um único executável, sem instalação.
+
+**[Ver o código e os detalhes](https://github.com/NoudeCorp/bateria-sem-fio)**
 
 ## Como trabalho
 
